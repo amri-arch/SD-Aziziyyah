@@ -1,0 +1,422 @@
+/* Tut Wuri Handayani Theme for SD Aziziyyah */
+
+/* Reset & Base variables */
+:root {
+    /* Tut Wuri Palette: Bright Blue, White, Cyan */
+    /* Primary: Bright Educational Blue */
+    --primary-gradient: linear-gradient(135deg, #00C6FF 0%, #0072FF 100%);
+    /* Cyan to Deep Blue */
+
+    --sidebar-gradient: linear-gradient(180deg, #0288d1 0%, #01579b 100%);
+    /* Solid Professional Blue */
+    --sidebar-width: 260px;
+
+    --bg-body: #F0F8FF;
+    /* Alice Blue - Very light cool blue */
+    --text-main: #37474F;
+    /* Blue Grey for text */
+    --text-muted: #546e7a;
+    --white: #ffffff;
+    --accent-color: #0072FF;
+
+    --shadow-card: 0 10px 25px rgba(0, 114, 255, 0.1);
+    --shadow-hover: 0 15px 35px rgba(0, 114, 255, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Nunito', Roboto, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--sidebar-gradient);
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px;
+    color: #E1F5FE;
+    box-shadow: 4px 0 20px rgba(1, 87, 155, 0.2);
+    overflow-y: auto;
+    z-index: 50;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.sidebar h3 {
+    font-size: 22px;
+    letter-spacing: 1px;
+    text-align: center;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    text-transform: uppercase;
+    color: #FFF;
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar p {
+    color: #B3E5FC;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin: 25px 0 10px 5px;
+}
+
+/* Special case for Logout section to move it up */
+.sidebar p:last-of-type {
+    margin-top: 50px;
+}
+
+.sidebar p:has(a[href*="logout"]) {
+    margin-top: 10px;
+}
+
+.sidebar a {
+    display: block;
+    color: #E1F5FE;
+    text-decoration: none;
+    padding: 12px 18px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    font-size: 15px;
+    border-left: 3px solid transparent;
+}
+
+.sidebar a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFF;
+    border-left: 4px solid #FFF;
+    padding-left: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Main Content Area */
+.content {
+    margin-left: var(--sidebar-width);
+    padding: 40px 50px;
+    width: calc(100% - var(--sidebar-width));
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+    background-image: radial-gradient(#E1F5FE 1px, transparent 1px);
+    background-size: 20px 20px;
+    /* Subtle dots pattern */
+}
+
+/* Header */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #E1F5FE;
+}
+
+.page-header h2 {
+    margin-bottom: 0;
+    /* Remove default margin when inside flex header */
+    padding-bottom: 0;
+}
+
+.content h2 {
+    font-size: 34px;
+    font-weight: 800;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.content>p {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 30px;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    border-left: 5px solid #00C6FF;
+    display: block;
+    width: fit-content;
+}
+
+/* Section H3 Header */
+.content h3 {
+    font-size: 20px;
+    color: #01579b;
+    /* Deep Blue header */
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 5px;
+    font-weight: 700;
+}
+
+.content h3::after {
+    content: '';
+    display: block;
+    width: 50%;
+    height: 4px;
+    background: var(--primary-gradient);
+    margin-top: 5px;
+    border-radius: 2px;
+}
+
+/* --- FORMS & BUTTONS --- */
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #455A64;
+    margin-bottom: 8px;
+    margin-top: 15px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #B0BEC5;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 14px;
+    color: #37474F;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #00C6FF;
+    box-shadow: 0 0 0 4px rgba(0, 198, 255, 0.15);
+}
+
+button,
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 114, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+button:hover,
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 114, 255, 0.4);
+}
+
+/* Table Actions */
+td a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+/* Edit: Cyan/Blue Light */
+td a[href*="edit"],
+td a:not(.btn-hapus) {
+    background-color: #E1F5FE;
+    color: #0277BD;
+    border: 1px solid #B3E5FC;
+}
+
+td a[href*="edit"]:hover,
+td a:not(.btn-hapus):hover {
+    background-color: #0277BD;
+    color: white;
+}
+
+/* Delete: Red (Accent for contrast) */
+td a.btn-hapus,
+td a[href*="hapus"] {
+    background-color: #FFEBEE;
+    color: #D32F2F;
+    border: 1px solid #FFCDD2;
+}
+
+td a.btn-hapus:hover,
+td a[href*="hapus"]:hover {
+    background-color: #D32F2F;
+    color: white;
+}
+
+/* --- LOGIN PAGE STYLING --- */
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(1, 87, 155, 0.15);
+    text-align: center;
+    /* Center everything including logo */
+    border-top: 6px solid #00C6FF;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: var(--primary-gradient);
+}
+
+.login-box h2 {
+    text-align: center;
+    color: #01579b;
+    margin-bottom: 30px;
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 50px;
+    /* Pill button for login */
+}
+
+.login-box input {
+    border-radius: 50px;
+    padding: 12px 20px;
+    background-color: #FAFAFA;
+}
+
+/* --- TABLES --- */
+table {
+    width: 100%;
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    border-collapse: collapse;
+    /* Ensure standard collapse behavior */
+    border-spacing: 0;
+    margin-top: 20px;
+}
+
+/* Header Style */
+/* Only apply to tables that are NOT form tables */
+table:not(.form-table) tr:first-child {
+    background: var(--primary-gradient);
+}
+
+table th {
+    padding: 18px 20px;
+    text-align: left;
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    border: none;
+}
+
+table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #ECEFF1;
+    color: #455A64;
+    font-size: 14px;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+table tr:hover td {
+    background-color: #E1F5FE;
+    /* Light Blue Hover */
+}
+
+/* Status Badges */
+table td b[style*="red"] {
+    background-color: #FFEBEE !important;
+    color: #D32F2F !important;
+    border: 1px solid #FFCDD2;
+    padding: 6px 14px !important;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-block;
+}
+
+table td b[style*="orange"] {
+    background-color: #FFF3E0 !important;
+    color: #EF6C00 !important;
+    border: 1px solid #FFE0B2;
+    padding: 6px 14px !important;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 0;
+        padding: 0;
+    }
+
+    .content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
